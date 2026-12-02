@@ -10,7 +10,7 @@ DIR=`dirname $0`
 if [ "$1" == "" ]; then
   echo "EXAMPLEs:"
   echo "  $pg_restore -d trimet --clean --if-exists -v ~/files/trimet.tar"
-  echo "  pg_restore.sh -d trimet --clean --if-exists -v ~/files/trimet.tar.tgz"
+  echo "  pg_restore.sh -d trimet --clean --if-exists -v ~/files/trimet.tgz"
 else
   # fix cmdline params for docker volume, which is expecting files to be in the '/files' folder
   # eg: ~/shp/blah or data/blah or $HOME/files/blah converts to '/files/blah' for docker
@@ -35,11 +35,20 @@ else
     args+=("$arg")
   done
 
-  if [[ "${args}" == *"gz"* ]]; then
-    echo "you have to gunzip the tar file"
+  if [[ "${args}" == *"tgz"* ]]; then
+    if [[ -f  $DIR/../files/trimet.tgz ]]; then
+      cd $DIR/../files/
+      gunzip trimet.tgz
+      cd -
+    else
+      echo "you may have to gunzip the tgz file"
+    fi
   fi
 
-  chmod 755 $DIR/../files  # make sure the work dir volume has proper permissions to pg_restore, etc...
+  # make sure volume and file have proper permissions for pg_restore
+  chmod 755 $DIR/../files
+  chmod 644 $DIR/../files/*.tar
+
   cmd="$pg_restore ${args[*]}"
   echo $cmd >&2
   eval $cmd
