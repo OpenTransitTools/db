@@ -17,13 +17,18 @@ pg_shp=${pg_shp:-"docker compose -f $HOME/db/docker-compose.yml run --rm --no-de
 
 pg_data_dir="geo-db-data"
 
+
 # creates a clean / postgres data directory in the geo project (done so docker doesn't make it root)
 # note: cd into the root of this project to delete the pg data dir
 function new_db_dir() {
+  new_dir=${1:-"TRUE"}
   date=$(date '+%Y%m%d')
 
-  mv $pg_data_dir "${pg_data_dir}_${date}" > /dev/null 2>&1
-  rm -rf $pg_data_dir > /dev/null 2>&1
+  if [ "$new_dir" == "TRUE" ]; then
+    echo "create new dir: $PWD/new_db_dir"
+    mv $pg_data_dir "${pg_data_dir}_${date}" > /dev/null 2>&1
+    rm -rf $pg_data_dir > /dev/null 2>&1
+  fi
   mkdir -p  $pg_data_dir/18/main
   chmod 775 $pg_data_dir
   chmod 775 $pg_data_dir/*
