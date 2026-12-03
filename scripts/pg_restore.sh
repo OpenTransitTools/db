@@ -1,7 +1,7 @@
 #
 # run pg_restore cmd via docker
 #
-# ~/db/scripts/pg_restore.sh -d trimet --clean --if-exists -v /files/trimet.tar
+# ~/db/scripts/pg_restore.sh -d ott --clean --if-exists -v /files/ott.tar
 # NOTE: /files/ is a docker volume mapped to ~/db/files/ 
 #
 DIR=`dirname $0`
@@ -9,8 +9,8 @@ DIR=`dirname $0`
 
 if [ "$1" == "" ]; then
   echo "EXAMPLEs:"
-  echo "  $pg_restore -d trimet --clean --if-exists -v ~/files/trimet.tar"
-  echo "  pg_restore.sh -d trimet --clean --if-exists -v ~/files/trimet.tgz"
+  echo "  $pg_restore -d ott --clean --if-exists -v ~/files/ott.tar"
+  echo "  pg_restore.sh -d ott --clean --if-exists -v ~/files/ott.tgz"
 else
   # fix cmdline params for docker volume, which is expecting files to be in the '/files' folder
   # eg: ~/shp/blah or data/blah or $HOME/files/blah converts to '/files/blah' for docker
@@ -36,9 +36,9 @@ else
   done
 
   if [[ "${args}" == *"tgz"* ]]; then
-    if [[ -f  $DIR/../files/trimet.tgz ]]; then
+    if [[ -f  $DIR/../files/ott.tgz ]]; then
       cd $DIR/../files/
-      gunzip trimet.tgz
+      gunzip ott.tgz
       cd -
     else
       echo "you may have to gunzip the tgz file"
